@@ -51,17 +51,13 @@ export function Entrada() {
           <label className="block text-sm font-semibold">Clave de entrada
             <input type="password" className={`${campo} mt-1`} value={clave} onChange={(e) => { setClave(e.target.value); setError(''); }} autoComplete="off" aria-invalid={error ? true : undefined} aria-describedby="aviso-clave" />
           </label>
-          <fieldset>
-            <legend className="text-sm font-semibold">Perfil de demostración</legend>
-            <div className="mt-1 space-y-2">
-              {PERFILES.map((x) => (
-                <label key={x.id} className={`flex min-h-11 cursor-pointer items-start gap-2 rounded-md border-2 p-2 ${p === x.id ? 'border-tinta bg-flor/30' : 'border-tinta/40'}`}>
-                  <input type="radio" name="perfil" className="mt-1 size-4 accent-hoja" checked={p === x.id} onChange={() => setP(x.id)} />
-                  <span><span className="block font-bold">{NOMBRE_PERFIL[x.id]}</span><span className="block text-sm">{x.txt}</span></span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <div>
+            <label htmlFor="perfil" className="text-sm font-semibold">Perfil de demostración</label>
+            <select id="perfil" className={`${campo} mt-1`} value={p} onChange={(e) => setP(e.target.value as Perfil)}>
+              {PERFILES.map((x) => <option key={x.id} value={x.id}>{NOMBRE_PERFIL[x.id]}</option>)}
+            </select>
+            <p className="mt-1 text-sm">{PERFILES.find((x) => x.id === p)?.txt}</p>
+          </div>
           <div id="aviso-clave"><Aviso tono="alerta" titulo="Acceso local de demostración">Esta clave es un acceso local de demostración, no verifica identidad ni da seguridad real. Los perfiles son solo una convención de la demo.</Aviso></div>
           {error ? <Aviso tono="error">{error}</Aviso> : null}
           <button className={`${btn} w-full`} type="submit">Entrar</button>

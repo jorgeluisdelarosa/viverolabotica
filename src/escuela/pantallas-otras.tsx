@@ -96,6 +96,7 @@ export function Panel() {
             </div>
             <p className="my-2 font-display text-3xl font-bold">{c.n} <span className="text-lg font-normal">de {CUPO_POR_TURNO}</span></p>
             <BarraCupo ocupados={c.n} rotulo={`${c.t} ${anioTxt(c.a)}`} />
+            <p className="mt-2 text-xs text-tinta/75">{(['regular', 'riesgo', 'libre', 'sin_datos'] as const).map((k) => ({ k, n: estado.alumnos.filter((a) => estaActivo(a) && a.turno === c.t && a.anio === c.a && condicion(a.dictadas, a.asistidas) === k).length })).filter((x) => x.n > 0).map((x) => `${x.n} ${NOMBRE_CONDICION[x.k]}`).join(' · ') || 'Sin alumnos activos'}</p>
             <p className="mt-2 text-sm">{CUPO_POR_TURNO - c.n === 0 ? 'Sin lugares' : `${CUPO_POR_TURNO - c.n} ${CUPO_POR_TURNO - c.n === 1 ? 'lugar libre' : 'lugares libres'}`}</p>
           </div>
         ))}

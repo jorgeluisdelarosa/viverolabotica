@@ -40,7 +40,7 @@ export function Entrada() {
         <section className="rounded-lg border-4 border-double border-tinta bg-hoja p-6 text-papel shadow-[6px_6px_0_0_#2A2A24]">
           <span className="inline-block -rotate-2 rounded border-2 border-tinta bg-flor px-3 py-1 text-xs font-bold uppercase tracking-widest text-tinta">Uso interno</span>
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Vivero La Botica</h1>
-          <p className="mt-1 font-display text-xl text-suave">Escuela de jardinería · Padrón de alumnos</p>
+          <p className="mt-1 font-display text-xl text-suave">Escuela de jardinería · Inscripción de alumnos</p>
           <p className="mt-4 text-base">Alumnos, asistencia y cupos por turno en un solo cuaderno. Mirá cuántos lugares quedan y quién está por quedar libre.</p>
           <ul className="mt-4 flex flex-wrap gap-2 text-xs font-bold uppercase">
             <li className="rounded border-2 border-papel/70 px-2 py-1">12 lugares por turno</li><li className="rounded border-2 border-papel/70 px-2 py-1">2 años</li><li className="rounded border-2 border-papel/70 px-2 py-1">Mañana y Tarde</li>

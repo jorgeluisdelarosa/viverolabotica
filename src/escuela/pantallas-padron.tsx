@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import {
   ANIOS, ETIQUETA_CAMPO, TURNOS, condicion, filtrarPadron, hoyISO, lugaresLibres, mensajeCupoLleno, numeroDe, porcentaje, type Alumno, type Anio, type DatosAlumno, type Turno,
 } from './engine';
+import { CUPO_POR_TURNO } from './config';
 import { useEscuela } from './store';
 import { Fallo, flash, useComando } from './usar-comando';
 import { Asistencia, Aviso, CondicionDe, Confirmar, Etiqueta, Sello, Titulo, anioTxt, btn, btnSec, campo, fmtDia, marco } from './ui';
@@ -44,8 +45,17 @@ export function Padron() {
       {lista.length === 0 ? (
         <Aviso>No hay alumnos con esos filtros. Probá con otro nombre o limpiá los filtros.</Aviso>
       ) : (
-        <ul className="space-y-2">
-          {lista.map((a) => (
+        <div className="space-y-6">
+          {ANIOS.flatMap((an) => TURNOS.map((t) => ({ an, t, items: lista.filter((a) => a.anio === an && a.turno === t) }))).filter((g) => g.items.length > 0).map((g) => {
+            const activos = g.items.filter((a) => a.estado === 'activo').length;
+            return (
+              <section key={`${g.an}-${g.t}`} aria-labelledby={`g-${g.an}-${g.t}`}>
+                <h2 id={`g-${g.an}-${g.t}`} className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 border-b-2 border-hoja pb-1 font-display text-lg font-bold">
+                  <span>{anioTxt(g.an)} · {g.t}</span>
+                  <span className="text-sm font-semibold text-tinta/75">{activos} de {CUPO_POR_TURNO} activos · {g.items.length} {g.items.length === 1 ? 'alumno' : 'alumnos'} en la lista</span>
+                </h2>
+                <ul className="space-y-2">
+                  {g.items.map((a) => (
             <li key={a.id}>
               <Link href={`/padron/${a.id}`} className="flex items-center justify-between gap-3 rounded-lg border-2 border-tinta bg-white px-3 py-2 hover:bg-flor/20">
                 <span className="min-w-0">
@@ -56,8 +66,12 @@ export function Padron() {
                 <span className="flex shrink-0 flex-col items-end gap-1"><CondicionDe dictadas={a.dictadas} asistidas={a.asistidas} /><Asistencia dictadas={a.dictadas} asistidas={a.asistidas} /></span>
               </Link>
             </li>
-          ))}
-        </ul>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
       )}
     </>
   );

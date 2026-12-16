@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Bitter, Work_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { DevBanner } from '@/components/dev-banner';
@@ -6,6 +7,8 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { siteUrl } from '@/lib/seo';
 import { site } from '@/lib/site';
+
+import { Proveedor } from '@/escuela/store';
 
 import './globals.css';
 
@@ -24,14 +27,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Fonts (design.md §1): `const heading = <Face>({ subsets: ['latin'], variable: '--font-heading' })` from
 // `next/font/google` (and `--font-body`), then both `.variable` classes in the <html> className below.
-const fonts = '';
+const heading = Bitter({ subsets: ['latin'], variable: '--font-heading' });
+const body = Work_Sans({ subsets: ['latin'], variable: '--font-body' });
+const fonts = `${heading.variable} ${body.variable}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html className={fonts} lang="en">
-      <body className="flex min-h-dvh flex-col bg-white font-sans text-zinc-900 antialiased">
+    <html className={fonts} lang="es">
+      <body className="flex min-h-dvh flex-col bg-papel font-sans text-tinta antialiased">
         <SiteHeader />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1"><Proveedor>{children}</Proveedor></div>
         <SiteFooter />
         <DevBanner />
       </body>

@@ -2,8 +2,14 @@
 
 /* The project's design tokens (colours, radius): see _system-docs/design.md. */
 @theme {
-  --color-brand: oklch(0.55 0.2 260);
-  --color-accent: oklch(0.75 0.15 70);
+  --color-brand: #3f6b3a;
+  --color-accent: #e3b23c;
+  --color-hoja: #3f6b3a;
+  --color-tierra: #b5562e;
+  --color-papel: #faf6ec;
+  --color-tinta: #2a2a24;
+  --color-flor: #e3b23c;
+  --color-suave: #a7c29a;
 }
 
 /*
@@ -15,3 +21,7 @@
   --font-sans: var(--font-body, ui-sans-serif), system-ui, sans-serif;
   --font-display: var(--font-heading, var(--font-body, ui-sans-serif)), system-ui, sans-serif;
 }
+
+body { background: var(--color-papel); color: var(--color-tinta); }
+:focus-visible { outline: 3px solid var(--color-tinta); outline-offset: 2px; }
+@media print { nav { display: none; } }

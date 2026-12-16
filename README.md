@@ -1,30 +1,28 @@
-# Totalum project
+# Padrón de alumnos · Vivero La Botica (escuela de jardinería)
 
-A Next.js 16 app built with [Totalum](https://totalum.app). It runs on Cloudflare Workers; its data is a D1 (SQLite)
-database used through Drizzle ORM (`src/db/`), with better-auth for accounts (`src/lib/auth.ts`).
+Herramienta interna para la coordinadora: alumnos, asistencia y cupos por turno. Todo se guarda **solo en el navegador** (localStorage), sin base de datos ni cuentas de usuario. Los datos son 100 % sintéticos.
 
-## Run locally
+## Cómo correrlo
 
-You need Node 22 and npm. On Linux, the local Workers runtime needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12).
+1. `npm ci`
+2. `npm run dev` y abrí <http://localhost:3100>.
+3. Entrá con la clave y elegí un perfil de demo (Operación, Revisor o Auditor).
 
-1. Download the source code and its `.env` from Totalum (with the VCaaS API: `GET /api/v1/vcaas/projects/<id>/source-code`
-   and `GET …/github/env`, whose `envDev` is the file), and put the `.env` in the project folder.
-2. `npm ci`
-3. `npm run dev`, then open <http://localhost:3100> (`PORT=4000 npm run dev` for another port).
+## Datos sintéticos
 
-`npm run dev` first applies the migrations in `drizzle/` to the database it serves: with `TOTALUM_ENV=dev` and a
-`TOTALUM_PROJECT_KEY` (the `.env` above), your project's dev database on Totalum, the one the preview shows, so rows
-you create there appear in the preview too; otherwise (a project without a dev database, or no key) a local database
-in `.wrangler/`, which never reaches Totalum (to start it again empty, stop the server and delete `.wrangler/state`).
+La semilla se arma en `src/escuela/engine.ts` (función `crearSemilla`): 18 alumnos, 6 comandos (5 aplicados y 1 rechazado), 5 eventos y 2 propuestas (una pendiente, una rechazada).
+Se carga **solo en la primera visita**, cuando no existe la clave `vivero-la-botica:padron:v2`. Una lista vacía guardada no se vuelve a sembrar.
+Para volver a empezar: Control y exportación → «Restaurar datos de ejemplo» (pide confirmación y solo toca esa clave).
 
-The built-in integrations (e-mail, AI, files, …) call Totalum with `TOTALUM_PROJECT_KEY` from `.env` and are billed
-to your project as usual. Without a key the app still runs, and only those calls fail with `SDK_NOT_CONFIGURED`.
+## Cambiar la clave
 
-## Commands
+Editá `CLAVE_DE_ENTRADA` en `src/escuela/config.ts` (hoy: `botica2027`). Es un acceso local de demostración: no verifica identidad ni da seguridad real. Ahí mismo están el cupo (12), la edad mínima (18) y la zona horaria.
 
-- `npm run db:generate`: after you change `src/db/schema.ts`, writes the next migration to `drizzle/`. The next
-  `npm run dev` applies it (or run `npm run db:migrate`, or `npm run db:migrate -- --local` for the local database).
-- `npm run db:migrate`: applies the migrations to the project's database on Totalum, the one `TOTALUM_ENV` in `.env`
-  selects (`dev` or `live`).
-- `npm run build:preview`: the Cloudflare Workers build Totalum deploys. `npx wrangler dev` then serves that build on
-  <http://localhost:8787> in the Workers runtime, on the local database in `.wrangler/`.
+## Reglas y código
+
+- `src/escuela/engine.ts`: motor de reglas (cupo, condición exacta, comandos, idempotencia, revisión esperada, perfiles, migración v1→v2, conciliación). No depende de React.
+- `src/escuela/store.tsx` y las pantallas: solo muestran y llaman al motor.
+
+## Tests
+
+`npx vitest run` (usa reloj fijo; cubre 50 de 67 = En riesgo, 3 de 4 = Regular, cupo, idempotencia, conflicto de revisión, fallo de guardado, migración, copias inválidas y permisos de perfiles).

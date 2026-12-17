@@ -47,7 +47,9 @@ export function Proveedor({ children }: { children: ReactNode }) {
   }, [aplicar]);
 
   useEffect(() => {
-    if (listo.current) return;
+    const alCambiar = (e: StorageEvent) => { if (e.key === CLAVE_ALMACEN) recargar(); };
+    window.addEventListener('storage', alCambiar);
+    if (listo.current) return () => window.removeEventListener('storage', alCambiar);
     listo.current = true;
     const p = window.sessionStorage.getItem(CLAVE_SESION);
     if (p === 'operacion' || p === 'revisor' || p === 'auditor') setPerfil(p);
@@ -55,8 +57,7 @@ export function Proveedor({ children }: { children: ReactNode }) {
       const r = iniciar(almacen(), new Date());
       if ('ok' in r) { setErrores([r.mensaje]); setEstatus('invalido'); } else aplicar(r);
     } catch { setErrores(['El navegador no permite guardar datos.']); setEstatus('invalido'); }
-    const alCambiar = (e: StorageEvent) => { if (e.key === CLAVE_ALMACEN) recargar(); };
-    window.addEventListener('storage', alCambiar);
+    return () => window.removeEventListener('storage', alCambiar);
   }, [aplicar, recargar]);
 
   const valor = useMemo<Ctx>(() => ({

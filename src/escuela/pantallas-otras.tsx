@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 
 import { CLAVE_DE_ENTRADA, CUPO_POR_TURNO } from './config';
 import {
-  ANIOS, ETIQUETA_CAMPO, NOMBRE_CONDICION, NOMBRE_PERFIL, TURNOS, aCSV, cambiosDeCondicion, condicion, conciliar, estaActivo, exportarCopia, filtrarPadron,
+  ANIOS, ETIQUETA_CAMPO, NOMBRE_CONDICION, NOMBRE_PERFIL, TURNOS, aCSV, aCSVPorCurso, cambiosDeCondicion, condicion, conciliar, estaActivo, exportarCopia, filtrarPadron,
   interpretarCopia, lugaresLibres, numeroDe, ocupados, resumenCondiciones, type DatosAlumno, type Perfil, type Propuesta,
 } from './engine';
 import { useEscuela } from './store';
@@ -299,6 +299,7 @@ export function Control() {
         <p className="text-sm">Filtro vigente del padrón: {filtro.q ? `nombre “${filtro.q}”` : 'sin búsqueda'} · {filtro.turno || 'todos los turnos'} · {filtro.anio ? anioTxt(filtro.anio) : 'todos los años'} → {lista.length} {lista.length === 1 ? 'alumno' : 'alumnos'}.</p>
         <div className="flex flex-wrap gap-2">
           <button className={btnSec} type="button" onClick={() => descargar('padron.csv', `﻿${aCSV(lista)}`, 'text/csv;charset=utf-8')}>Descargar CSV del filtro</button>
+          <button className={btnSec} type="button" onClick={() => descargar('padron-por-curso.csv', `﻿${aCSVPorCurso(estado.alumnos)}`, 'text/csv;charset=utf-8')}>Descargar padrón por curso (CSV)</button>
           <button className={btnSec} type="button" onClick={() => descargar('copia-padron.json', exportarCopia(estado, new Date()), 'application/json')}>Descargar copia JSON</button>
         </div>
       </section>

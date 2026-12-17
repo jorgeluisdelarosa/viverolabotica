@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { CLAVE_ALMACEN } from './config';
 import {
-  ACTORES, aCSV, conciliar, condicion, crearSemilla, ejecutar, ejecutarEnAlmacen, filtrarPadron, interpretarCopia, iniciar,
+  ACTORES, aCSV, aCSVPorCurso, conciliar, condicion, crearSemilla, ejecutar, ejecutarEnAlmacen, filtrarPadron, interpretarCopia, iniciar,
   lugaresLibres, ocupados, porcentaje, restaurarCopia, validarEstado, type Almacen, type ComandoEntrada, type Estado,
 } from './engine';
 
@@ -187,5 +187,17 @@ describe('perfiles y propuestas (sin pasar por la interfaz)', () => {
     const propia: Estado = { ...s, propuestas: s.propuestas.map((p) => (p.id === 'prop-002' ? { ...p, creador: 'revisor-demo' } : p)) };
     expect(ejecutar(propia, cmd('aprobar_propuesta', 'prop-002', {}, propia, 'revisor'))).toMatchObject({ ok: false, codigo: 'PERMISO' });
     expect(ejecutar(s, cmd('aprobar_propuesta', 'prop-002', {}, s, 'revisor')).ok).toBe(true);
+  });
+});
+
+describe('CSV por curso', () => {
+  it('agrega la columna curso y ordena por año y turno', () => {
+    const s = crearSemilla(AHORA);
+    const filas = aCSVPorCurso(s.alumnos).split('\r\n');
+    expect(filas).toHaveLength(s.alumnos.length + 1);
+    expect(filas[0].startsWith('curso,id,')).toBe(true);
+    const cursos = filas.slice(1).map((f) => f.split(',')[0]);
+    expect(cursos).toEqual([...cursos].sort((a, b) => a.localeCompare(b, 'es')).sort((a, b) => a.slice(0, 1).localeCompare(b.slice(0, 1))));
+    expect(cursos[0]).toBe('1.º año - Mañana');
   });
 });

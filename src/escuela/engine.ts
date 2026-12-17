@@ -667,6 +667,14 @@ export function aCSV(alumnos: Alumno[]): string {
   return [cab, ...filas].map((f) => f.map(celda).join(',')).join('\r\n');
 }
 
+export function aCSVPorCurso(alumnos: Alumno[]): string {
+  const orden = (a: Alumno) => ANIOS.indexOf(a.anio) * 10 + TURNOS.indexOf(a.turno);
+  const ord = [...alumnos].sort((x, y) => orden(x) - orden(y) || numeroDe(x.id) - numeroDe(y.id));
+  const filas = aCSV(ord).split('\r\n');
+  const cursos = ord.map((a) => `${a.anio}.º año - ${a.turno}`);
+  return [`curso,${filas[0]}`, ...filas.slice(1).map((f, i) => `${celda(cursos[i])},${f}`)].join('\r\n');
+}
+
 export interface ControlFila {
   control: string;
   esperado: string;
